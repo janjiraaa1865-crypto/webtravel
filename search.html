@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ค้นหาที่เที่ยวทั้ง 8 อำเภอ | เที่ยวบ้านเรา</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .search-box {
+      background-color: #ffffff;
+      border: 1px solid #b3e5fc;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 25px;
+      box-shadow: 0 2px 8px rgba(2, 119, 189, 0.08);
+    }
+    .search-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .search-controls input {
+      flex: 1;
+      min-width: 220px;
+      padding: 10px 14px;
+      border: 1px solid #90caf9;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-family: inherit;
+    }
+    .search-controls select {
+      padding: 10px 14px;
+      border: 1px solid #90caf9;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-family: inherit;
+      background-color: #ffffff;
+    }
+    .district-tag {
+      display: inline-block;
+      background-color: #e1f5fe;
+      color: #0277bd;
+      font-size: 0.85rem;
+      font-weight: bold;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 8px;
+    }
+    .place-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin: 15px 0;
+    }
+    .place-card-item {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: #f8fcff;
+      border: 1px solid #e1f5fe;
+      border-radius: 10px;
+      padding: 10px;
+    }
+    .place-card-item img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+    .place-card-item p {
+      font-size: 0.9rem;
+      margin-top: 8px;
+      margin-bottom: 10px;
+    }
+    .map-btn {
+      display: inline-block;
+      text-align: center;
+      background-color: #0288d1;
+      color: #ffffff !important;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: bold;
+      padding: 6px 12px;
+      border-radius: 6px;
+      margin-top: auto;
+    }
+    .map-btn:hover {
+      background-color: #01579b;
+    }
+    .no-result, .initial-hint {
+      text-align: center;
+      padding: 30px;
+      color: #546e7a;
+    }
+    .no-result {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <p class="site-name">เที่ยวบ้านเรา</p>
+    <nav aria-label="เมนูหลัก">
+      <ul>
+        <li><a href="index.html">หน้าแรก</a></li>
+        <li><a href="places.html">ที่เที่ยว</a></li>
+        <li><a href="food.html">อาหาร</a></li>
+        <li><a href="plan.html">วางแผนเที่ยว</a></li>
+        <li><a href="travel.html">ข้อมูลการเดินทาง</a></li>
+        <li><a href="search.html">ค้นหาที่เที่ยว</a></li>
+        <li><a href="login.html">เข้าสู่ระบบ</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>ค้นหาสถานที่ท่องเที่ยว จังหวัดประจวบคีรีขันธ์ (ครบทั้ง 8 อำเภอ)</h1>
+
+    <div class="search-box">
+      <label for="searchInput"><strong>พิมพ์ชื่อสถานที่ท่องเที่ยว หรือเลือกอำเภอที่ต้องการค้นหา:</strong></label>
+      <div class="search-controls">
+        <input type="text" id="searchInput" oninput="filterPlaces()" placeholder="พิมพ์ค้นหา เช่น ถ้ำพระยานคร, อ่าวมะนาว, เกาะทะลุ, ซิเคด้า, หาดบ้านกรูด...">
+        <select id="districtFilter" onchange="filterPlaces()">
+          <option value="">-- กรุณาเลือกอำเภอ หรือพิมพ์ค้นหา --</option>
+          <option value="all">แสดงทุกอำเภอ (8 อำเภอ)</option>
+          <option value="หัวหิน">1. อำเภอหัวหิน</option>
+          <option value="ปราณบุรี">2. อำเภอปราณบุรี</option>
+          <option value="สามร้อยยอด">3. อำเภอสามร้อยยอด</option>
+          <option value="กุยบุรี">4. อำเภอกุยบุรี</option>
+          <option value="เมืองประจวบคีรีขันธ์">5. อำเภอเมืองประจวบคีรีขันธ์</option>
+          <option value="ทับสะแก">6. อำเภอทับสะแก</option>
+          <option value="บางสะพาน">7. อำเภอบางสะพาน</option>
+          <option value="บางสะพานน้อย">8. อำเภอบางสะพานน้อย</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="initialHint" class="card initial-hint">
+      <p>กรุณาพิมพ์ชื่อสถานที่ท่องเที่ยว หรือเลือกอำเภอจากช่องด้านบน เพื่อแสดงข้อมูลและแผนที่สถานที่ท่องเที่ยวครับ</p>
+    </div>
+
+    <div id="placeList" style="display: none;">
+      <section class="card place-item" data-district="หัวหิน">
+        <span class="district-tag">1. อำเภอหัวหิน</span>
+        <h2>4 สถานที่ท่องเที่ยวแนะนำ อำเภอหัวหิน</h2>
+        <div class="place-grid">
+          <div class="place-card-item">
+            <div>
+              <img src="images/huahin1.jpg" alt="สถานีรถไฟหัวหิน">
+              <p><strong>1. สถานีรถไฟหัวหิน:</strong> สถานีรถไฟเก่าแก่สถาปัตยกรรมทรงปั้นหยาสวยงาม</p>
+            </div>
+            <a class="map-btn" href="https://google.comีรถไฟหัวหิน" target="_blank">📍 ดูแผนที่</a>
+          </div>
+          <div class="place-card-item">
+            <div>
+              <img src="images/huahin2.jpg" alt="ชายหาดหัวหิน">
+              <p><strong>2. ชายหาดหัวหิน:</strong> ชายหาดทรายขาวทอดยาว เหมาะสำหรับเดินเล่นและเล่นน้ำ</p>
+            </div>
+            <a class="map-btn" href="https://google.comัวหิน" target="_blank">📍 ดูแผนที่</a>
+          </div>
+          <div class="place-card-item">
+            <div>
+              <img src="images/huahin3.jpg" alt="ตลาดซิเคด้าหัวหิน">
+              <p><strong>3. ตลาดโต้รุ่งและซิเคด้า:</strong> แหล่งรวมอาหารทะเลสด งานศิลปะ และของทำมือ</p>
+            </div>
+            <a class="map-btn" href="https://google.comิเคด้า+หัวหิน" target="_blank">📍 ดูแผนที่</a>
+          </div>
+          <div class="place-card-item">
+            <div>
+              <img src="images/huahin4.jpg" alt="วัดห้วยมงคล">
+              <p><strong>4. วัดห้วยมงคล:</strong> ประดิษฐานรูปเหมือนหลวงพ่อทวดองค์ใหญ่ที่สุดในโลก</p>
+            </div>
+            <a class="map-btn" href="https://google.comัดห้วยมงคล+หัวหิน" target="_blank">📍 ดูแผนที่</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="card place-item" data-district="ปราณบุรี">
+        <span class="district-tag">2. อำเภอปราณบุรี</span>
+        <h2>4 สถานที่ท่องเที่ยวแนะนำ อำเภอปราณบุรี</h2>
+        <div class="place-grid">
+          <div class="place-card-item">
+            <div>
+              <img src="images/pranburi1.jpg" alt="วนอุทยานปราณบุรี">
+              <p><strong>1. วนอุทยานปราณบุรี:</strong> เส้นทางเดินสะพานไม้ศึกษาธรรมชาติป่าชายเลน และทุ่งโปรงทอง</p>
+            </div>
+            <a class="map-btn" href="https://google.comนอุทยานปราณบุรี" target="_blank">📍 ดูแผนที่</a>
+          </div>
+          <div class="place-card-item">
+            <div>
+              <img src="images/pranburi2.jpg" alt="เขากะโหลก">
+              <p><strong>2. เขากะโหลก (วนอุทยานท้าวโกษา):</strong> ภูเขาหินปูนริมทะเลที่มีช่องทะลุคล้ายหัวกะโหลก</p>
+            </div>
+            <a class="map-btn" href="https://google.comุรี" target="_blank">📍 ดูแผนที่</a>
+          </div>
+          <div class="place-card-item">
+            <div>
+              <img src="images/pranburi3.jpg" alt="หาดปากน้ำปราณ">
+              <p><strong>3. หาดปากน้ำปราณและตาล 3 ต้น:</strong> จุดถ่ายรูปยอดฮิตริมชายหาดพร้อมบรรยากาศหมู่บ้านชาวประมง</p>
+            </div>
+            <a class="map-btn" href="https://google.com้ำปราณ+ปราณบุรี" target="_blank">📍 ดูแผนที่</a>
+          </div>
+          <div class="place-card-item">
+            <div>
+              <img src="images/pranburi4.jpg" alt="เขื่อนปราณบุรี">
+              <p><strong>4. เขื่อนปราณบุรี:</strong> จุดชมวิวอ่างเก็บน้ำขนาดใหญ่โอบล้อมด้วยทิวเขาสลับซับซ้อน</p>
+            </div>
+            <a class="map-btn" href="https://google.comื่อนปราณบุรี" target="_blank">📍 ดูแผนที่</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="card place-item" data-district="สามร้อยยอด">
+        <span class="district-tag">3. อำเภอสามร้อยยอด</span>
+        <h2>4 สถานที่ท่องเที่ยวแนะนำ อำเภอสามร้อยยอด</h2>
+        <div class="place-grid">
+          <div class="place-card-item">
+            <div>
+              <img src="images/samroiyod1.jpg" alt="ถ้ำพระยานคร">
+              <p><strong>1. ถ้ำพระยานคร:</strong> ชมความงดงามของพระที่นั่งคูหาคฤหาสน์ภายในถ้ำ ยามแสงอาทิตย์ส่องลงมา</p>
+            </div>
+            <a class="map-btn" href="https://google.com้ำพระยานคร+สามร้อยยอด" target="_blank">📍 ดูแผนที่</a>
+          </div>
+          <div class="place-card-item">
+            <div>
+              <img src="images/samroiyod2.jpg" alt="บึงบัวสามร้อยยอด">
+              <p><strong>2. บึงบัวสามร้อยยอด:</strong> สะพานไม้ทอดยาวกลางบึงบัวธรรมชาติขนาดใหญ่ ฉากหลังเป็นภูเขาหินปูน</p>
+            </div>
+            <a class="map-btn" href="https://google.comึงบัวสามร้อยยอด" target="_blank">📍 ดูแผนที่</a>
+          </div>
+          <div class="place-card-item">
+            <div>
+              <img src="images/samroiyod3.jpg" alt="หาดสามร้อยยอด">
+              <p><strong>3. หาดสามร้อยยอดและหาดแหลมศาลา:</strong> ชายหาดสะอาดเงียบสงบ เหมาะแก่การพักผ่อน</p>
+            </div>
+            <a class="map-btn" href="https://google.com้อยยอด" target="_blank">📍 ดูแผนที่</a>
+          </div>
+          <div class="place-card-item">
+            <div>
+              <img src="images/samroiyod4.jpg" alt="จุดชมวิวเขาแดง">
+              <p><strong>4. จุดชมวิวเขาแดงและคลองเขาแดง:</strong> จุดชมพระอาทิตย์ขึ้นมุมสูง และล่องเรือชมป่าชายเลน</p>
+            </div>
+            <a class="map-btn" href="https://google.comุดชมวิวเขาแดง+สามร้อยยอด" target="_blank">📍 ดูแผนที่</a>
+          </div>
+        </div>
+      </section>
+
+           <section class="card place-item" data-district="กุยบุรี">
+        <span class="district-tag">4. อำเภอกุยบุรี</span>
+        <h2>4 สถานที่ท่องเที่ยวแนะนำ อำเภอกุยบุรี</h2>
+        <div class="place-grid">
+          <div class="place-card-item">
+            <div>
+              <img src="images/kuiburi1.jpg" alt="อุทยานแห่งชาติกุยบุรี">
+              <p><strong>1. อุทยานแห่งชาติกุยบุรี:</strong> นั่งรถชมช้างป่าและกระทิงออกมาหากินในธรรมชาติช่วงเย็น</p>
+            </div>
+            <a class="map-btn" href="https://google.comุทยานแห่งชาติกุยบุรี" target="_blank">📍 ดูแผนที่</a>
+          </div>
+          <div class="place-card-item">
+            <div>
+              <img src="images/kuiburi2.jpg" alt="หาดสามพระยา">
+              <p><strong>2. หาดสามพระยา:</strong> ชายหาดสงบงามร่มรื่นด้วยแนวทิวสน เหมาะกับการพักผ่อนริมทะเล</p>
+            </div>
+            <a class="map-btn" href="https://google.comุยบุรี" target="_blank">📍 ดูแผนที่</a>
+          </div>
+          <div class="place-card-item">
+            <div>
+              <img src="images/kuiburi3.jpg" alt="อ่างเก็บน้ำยางชุม">
+              <p><strong>3. อ่างเก็บน้ำยางชุม:</strong> อ่างเก็บน้ำในโครงการพระราชดำริ บรรยากาศร่มรื่น วิวภูเขาสวยงาม</p>
+            </div>
+            <a class="map-btn" href="https://google.com่างเก็บน้ำยางชุม+กุยบุรี" target="_blank">📍 ดูแผนที่</a>
+          </div>
+          <div class="place-card-item">
+            <div>
+              <img src="images/kuiburi4.jpg" alt="วัดกุยบุรี">
+              <p><strong>4. วัดกุยบุรี:</strong> วัดเก่าแก่คู่บ้านคู่เมือง ประดิษฐานหลวงพ่อในกุฏิอันศักดิ์สิทธิ์</p>
+            </div>
+            <a class="map-btn" href="https://google.comัดกุยบุรี+ประจวบคีรีขันธ์" target="_blank">📍 ดูแผนที่</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="card place-item" data-district="เมืองประจวบคีรีขันธ์">
+        <span class="district-tag">5. อำเภอเมืองประจวบคีรีขันธ์</span>
+        <h2>4 สถานที่ท่องเที่ยวแนะนำ อำเภอเมืองประจวบคีรีขันธ์</h2>
+        <div class="place-grid">
+          <div class="place-card-item">
+            <div>
+              <img src="images/Kaow.jpg" alt="เขาช่องกระจก">
+              <p><strong>1. เขาช่องกระจก:</strong> เดินขึ้นบันได 396 ขั้น ชมวิวเมืองสามอ่าว 360 องศา</p>
+            </div>
+            <a class="map-btn" href="https://google.com่องกระจก+ประจวบคีรีขันธ์" target="_blank">📍 ดูแผนที่</a>
+          </div>
+          <div class="place-card-item">
+            <div>
+              <img src="images/aomanow.jpg" alt="อ่าวมะนาว">
+              <p><strong>2. อ่าวมะนาว (กองบิน 5):</strong> ชายหาดโค้งรูปเสี้ยวพระจันทร์ น้ำทะเลใส ทรายขาว</p>
+            </div>
+            <a class="map-btn" href="https://google.com่าวมะนาว+ประจวบคีรีขันธ์" target="_blank">📍 ดูแผนที่</a>
+          </div>
+          <div class="place-card-item">
+            <div>
+              <img src="images/lukmuang.jpg" alt="ศาลหลักเมือง">
+              <p><strong>3. ศาลหลักเมืองประจวบฯ:</strong> อาคารทรงจตุรมุขยอดปรางค์ 9 ชั้น ศิลปะงดงาม</p>
+            </div>
+            <a class="map-btn" href="https://google.comักเมืองประจวบคีรีขันธ์" target="_blank">📍 ดูแผนที่</a>
+          </div>
+          <div class="place-card-item">
+            <div>
+              <img src="images/sapanpla.jpg" alt="สะพานสราญวิถี">
+              <p><strong>4. สะพานสราญวิถี:</strong> สะพานปูนสีแดงทอดยาวลงทะเล จุดเดินเล่นรับลม</p>
+            </div>
+            <a class="map-btn" href="https://google.comิถี+ประจวบคีรีขันธ์" target="_blank">📍 ดูแผนที่</a>
+          </div>
+        </div>
+      </section>
+
+
+      <section class="card place-item" data-district="ทับสะแก">
+        <span class="district-tag">6. อำเภอทับสะแก</span>
+        <h2>4 สถานที่ท่องเที่ยวแนะนำ อำเภอทับสะแก</h2>
+        <div class="place-grid">
+          <div class="place-card-item">
+            <div>
+              <img src="images/thapsakae1.jpg" alt="อุทยานแห่งชาติน้ำตกห้วยยาง">
+              <p><strong>1. อุทยานแห่งชาติน้ำตกห้วยยาง:</strong> น้ำตกขนาดใหญ่ 7 ชั้น ไหลลดหลั่นลงมาจากหน้าผาสูง</p>
+            </div>
+            <a class="map-btn" href="https://google.comุทยานแห่งชาติน้ำตกห้วยยาง+ทับสะแก" target="_blank">📍 ดูแผนที่</a>
+          </div>
+          <div class="place-card-item">
+            <div>
+              <img src="images/thapsakae2.jpg" alt="อุทยานแห่งชาติหาดวนกร">
+              <p><strong>2. อุทยานแห่งชาติหาดวนกร:</strong> ชายหาดยาวเงียบสงบ มีแนวทิวสนร่มรื่น</p>
+            </div>
+            <a class="map-btn" href="https://google.comุทยานแห่งชาติหาดวนกร+ทับสะแก" target="_blank">📍 ดูแผนที่</a>
+          </div>
+          <div class="place-card-item">
+            <div>
+              <img src="images/thapsakae3.jpg" alt="เกาะจาน และเกาะท้ายทรีย์">
+              <p><strong>3. เกาะจาน และเกาะท้ายทรีย์:</strong> จุดดำน้ำตื้นดูปะการังและฝูงปลาใกล้ชายฝั่ง</p>
+            </div>
+            <a class="map-btn" href="https://google.comับสะแก" target="_blank">📍 ดูแผนที่</a>
+          </div>
+          <div class="place-card-item">
+            <div>
+              <img src="images/thapsakae4.jpg" alt="วัดทางสาย (ทุ่งประดู่)">
+              <p><strong>4. วัดทางสาย (ทุ่งประดู่):</strong> วัดริมทะเลบรรยากาศสงบ ร่มรื่นด้วยสวนมะพร้าว</p>
+            </div>
+            <a class="map-btn" href="https://google.comัดทุ่งประดู่+ทับสะแก" target="_blank">📍 ดูแผนที่</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="card place-item" data-district="บางสะพาน">
+        <span class="district-tag">7. อำเภอบางสะพาน</span>
+        <h2>4 สถานที่ท่องเที่ยวแนะนำ อำเภอบางสะพาน</h2>
+        <div class="place-grid">
+          <div class="place-card-item">
+            <div>
+              <img src="images/bangsaphan1.jpg" alt="หาดบ้านกรูด">
+              <p><strong>1. หาดบ้านกรูด:</strong> ชายหาดทรายขาวละเอียดทอดยาวกว่า 12 กิโลเมตร น้ำทะเลใส</p>
+            </div>
+            <a class="map-btn" href="https://google.com้านกรูด+บางสะพาน" target="_blank">📍 ดูแผนที่</a>
+          </div>
+          <div class="place-card-item">
+            <div>
+              <img src="images/bangsaphan2.jpg" alt="พระมหาธาตุเจดีย์ภักดีประกาศ">
+              <p><strong>2. พระมหาธาตุเจดีย์ภักดีประกาศ:</strong> มหาเจดีย์ 9 ยอดบนยอดเขาธงชัย ชมวิวโค้งอ่าวบ้านกรูด</p>
+            </div>
+            <a class="map-btn" href="https://google.comุเจดีย์ภักดีประกาศ+บางสะพาน" target="_blank">📍 ดูแผนที่</a>
+          </div>
+          <div class="place-card-item">
+            <div>
+              <img src="images/bangsaphan3.jpg" alt="พระพุทธกิติสิริชัย">
+              <p><strong>3. พระพุทธกิติสิริชัย (หลวงพ่อใหญ่):</strong> พระพุทธรูปองค์ใหญ่ประดิษฐานหันหน้าออกสู่ทะเล</p>
+            </div>
+            <a class="map-btn" href="https://google.comุทธกิติสิริชัย+บางสะพาน" target="_blank">📍 ดูแผนที่</a>
+          </div>
+          <div class="place-card-item">
+            <div>
+              <img src="images/bangsaphan4.jpg" alt="คลองร่อนทอง">
+              <p><strong>4. คลองร่อนทอง (บ้านป่าร่อน):</strong> กิจกรรมร่อนทองคำบริสุทธิ์แบบภูมิปัญญาท้องถิ่น</p>
+            </div>
+            <a class="map-btn" href="https://google.com่อนทอง+บางสะพาน" target="_blank">📍 ดูแผนที่</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="card place-item" data-district="บางสะพานน้อย">
+        <span class="district-tag">8. อำเภอบางสะพานน้อย</span>
+        <h2>4 สถานที่ท่องเที่ยวแนะนำ อำเภอบางสะพานน้อย</h2>
+        <div class="place-grid">
+          <div class="place-card-item">
+            <div>
+              <img src="images/bangsaphannoi1.jpg" alt="เกาะทะลุ">
+              <p><strong>1. เกาะทะลุ:</strong> เกาะสวยน้ำใสขึ้นชื่อเรื่องจุดดำน้ำตื้นดูปะการังน้ำตื้นและฝูงปลา</p>
+            </div>
+            <a class="map-btn" href="https://google.comุ+บางสะพานน้อย" target="_blank">📍 ดูแผนที่</a>
+          </div>
+          <div class="place-card-item">
+            <div>
+              <img src="images/bangsaphannoi2.jpg" alt="อ่าวบ่อทองหลาง">
+              <p><strong>2. อ่าวบ่อทองหลาง:</strong> อ่าวโค้งรูปวงกลม น้ำทะเลตื้นใสและมีทะเลแหวกขนาดย่อม</p>
+            </div>
+            <a class="map-btn" href="https://google.com่าวบ่อทองหลาง+บางสะพานน้อย" target="_blank">📍 ดูแผนที่</a>
+          </div>
+          <div class="place-card-item">
+            <div>
+              <img src="images/bangsaphannoi3.jpg" alt="วัดถ้ำเขาม้าร้อง">
+              <p><strong>3. วัดถ้ำเขาม้าร้อง:</strong> วัดสวยภายในถ้ำหินงอกหินย้อย ประดิษฐานพระพุทธรูปศักดิ์สิทธิ์</p>
+            </div>
+            <a class="map-btn" href="https://google.comัดถ้ำเขาม้าร้อง+บางสะพานน้อย" target="_blank">📍 ดูแผนที่</a>
+          </div>
+          <div class="place-card-item">
+            <div>
+              <img src="images/bangsaphannoi4.jpg" alt="จุดชมวิวเขาโพธิ์">
+              <p><strong>4. จุดชมวิวเขาโพธิ์:</strong> จุดแวะพักชมวิวทิวทัศน์ธรรมชาติและสวนผลไม้</p>
+            </div>
+            <a class="map-btn" href="https://google.comุดชมวิวเขาโพธิ์+บางสะพานน้อย" target="_blank">📍 ดูแผนที่</a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div id="noResult" class="card no-result">
+      <p>ไม่พบสถานที่ท่องเที่ยวที่ตรงกับคำค้นหา ลองพิมพ์คำอื่นอีกครั้งครับ</p>
+    </div>
+
+    <p><a class="btn" href="index.html">กลับหน้าแรก</a></p>
+  </main>
+
+  <footer class="site-footer">
+    <p>จัดทำโดย สุธินันท์ ปานแดง 078 | ใบงานฝึกปฏิบัติวิชาการสร้างเว็บไซต์ทางธุรกิจ</p>
+  </footer>
+
+  <script>
+    function filterPlaces() {
+      const keyword = document.getElementById("searchInput").value.trim().toLowerCase();
+      const district = document.getElementById("districtFilter").value;
+      const placeList = document.getElementById("placeList");
+      const initialHint = document.getElementById("initialHint");
+      const noResult = document.getElementById("noResult");
+      const items = document.querySelectorAll(".place-item");
+
+      if (keyword === "" && district === "") {
+        placeList.style.display = "none";
+        initialHint.style.display = "block";
+        if (noResult) noResult.style.display = "none";
+        return;
+      }
+
+      placeList.style.display = "block";
+      initialHint.style.display = "none";
+
+      let visibleCount = 0;
+
+      items.forEach(item => {
+        const text = item.textContent.toLowerCase();
+        const itemDistrict = item.getAttribute("data-district");
+        const matchKeyword = text.includes(keyword);
+        const matchDistrict = (district === "" || district === "all" || itemDistrict === district);
+
+        if (matchKeyword && matchDistrict) {
+          item.style.display = "block";
+          visibleCount++;
+        } else {
+          item.style.display = "none";
+        }
+      });
+
+      if (noResult) {
+        noResult.style.display = (visibleCount === 0) ? "block" : "none";
+      }
+    }
+
+       window.onload = function() {
+      document.querySelectorAll(".place-card-item").forEach(card => {
+        const img = card.querySelector("img");
+        const btn = card.querySelector(".map-btn");
+        if (img && btn) {
+          btn.href ="https://google.com/maps/search/?api=1&query=" + encodeURIComponent(img.alt + " ประจวบคีรีขันธ์");
+        }
+      });
+      setTimeout(filterPlaces, 100);
+    };
+  </script>
+</body>
+</html>
+
+
+
+
+
+
+
+

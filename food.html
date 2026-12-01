@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>อาหารและของฝากทั้ง 8 อำเภอ | เที่ยวบ้านเรา</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .district-tag {
+      display: inline-block;
+      background-color: #e1f5fe;
+      color: #0277bd;
+      font-size: 0.85rem;
+      font-weight: bold;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 8px;
+    }
+    .food-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 12px;
+    }
+    .food-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: #f8fcff;
+      border: 1px solid #e1f5fe;
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .food-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+    .food-card h3 {
+      margin-top: 10px;
+      margin-bottom: 6px;
+      font-size: 1.05rem;
+      color: #01579b;
+    }
+    .food-card p {
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+    }
+    .map-btn {
+      display: inline-block;
+      text-align: center;
+      background-color: #0288d1;
+      color: #ffffff !important;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: bold;
+      padding: 6px 12px;
+      border-radius: 6px;
+      margin-top: auto;
+    }
+    .map-btn:hover {
+      background-color: #01579b;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <p class="site-name">เที่ยวบ้านเรา</p>
+    <nav aria-label="เมนูหลัก">
+      <ul>
+        <li><a href="index.html">หน้าแรก</a></li>
+        <li><a href="places.html">ที่เที่ยว</a></li>
+        <li><a href="food.html">อาหาร</a></li>
+        <li><a href="plan.html">วางแผนเที่ยว</a></li>
+        <li><a href="travel.html">ข้อมูลการเดินทาง</a></li>
+        <li><a href="search.html">ค้นหาที่เที่ยว</a></li>
+        <li><a href="login.html">เข้าสู่ระบบ</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>แนะนำร้านอาหารอร่อยทั้ง 8 อำเภอ จังหวัดประจวบคีรีขันธ์</h1>
+
+    <!-- 1. อำเภอหัวหิน -->
+    <section class="card">
+      <span class="district-tag">1. อำเภอหัวหิน</span>
+      <h2>2 ร้านอาหารแนะนำ อำเภอหัวหิน</h2>
+      <div class="food-grid">
+        <div class="food-card">
+          <div>
+            <img src="images/food_huahin1.jpg" alt="ร้านเจ๊กเปี๊ยะ หัวหิน">
+            <h3>1. ร้านเจ๊กเปี๊ยะ หัวหิน</h3>
+            <p><strong>เมนูแนะนำ:</strong> กาแฟโบราณ ไข่ลวก โจ๊กหมู และข้าวต้มแห้งเจ้าเก่าแก่คู่เมืองหัวหิน</p>
+          </div>
+          <a class="map-btn" href="https://google.com้านเจ๊กเปี๊ยะ+หัวหิน" target="_blank">📍 ดูแผนที่</a>
+        </div>
+        <div class="food-card">
+          <div>
+            <img src="images/food_huahin2.jpg" alt="ร้านครัวกรรณิการ์ หัวหิน">
+            <h3>2. ร้านครัวกรรณิการ์</h3>
+            <p><strong>เมนูแนะนำ:</strong> ไก่ทอดโกศล ขนมจีนน้ำยาปู และแกงส้มชะอมกุ้งรสเด็ด</p>
+          </div>
+          <a class="map-btn" href="https://google.comัวกรรณิการ์+หัวหิน" target="_blank">📍 ดูแผนที่</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. อำเภอปราณบุรี -->
+    <section class="card">
+      <span class="district-tag">2. อำเภอปราณบุรี</span>
+      <h2>2 ร้านอาหารแนะนำ อำเภอปราณบุรี</h2>
+      <div class="food-grid">
+        <div class="food-card">
+          <div>
+            <img src="images/food_pran1.jpg" alt="ร้านอุดมโภชนา ปราณบุรี">
+            <h3>1. ร้านอุดมโภชนา</h3>
+            <p><strong>เมนูแนะนำ:</strong> หมึกแดดเดียวทอด ปูม้านึ่ง และต้มยำทะเลรวมมิตรริมชายหาดปากน้ำปราณ</p>
+          </div>
+          <a class="map-btn" href="https://google.comุดมโภชนา+ปราณบุรี" target="_blank">📍 ดูแผนที่</a>
+        </div>
+        <div class="food-card">
+          <div>
+            <img src="images/food_pran2.jpg" alt="ร้านโอเอ็กซ์ ซีฟู้ด ปราณบุรี">
+            <h3>2. ร้านโอเอ็กซ์ ซีฟู้ด (OX Seafood)</h3>
+            <p><strong>เมนูแนะนำ:</strong> ปลากะพงทอดน้ำปลา หอยเชลล์อบเนยกระเทียม และอาหารทะเลสดใหม่</p>
+          </div>
+          <a class="map-btn" href="https://google.com็กซ์+ซีฟู้ด+ปราณบุรี" target="_blank">📍 ดูแผนที่</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. อำเภอสามร้อยยอด -->
+    <section class="card">
+      <span class="district-tag">3. อำเภอสามร้อยยอด</span>
+      <h2>2 ร้านอาหารแนะนำ อำเภอสามร้อยยอด</h2>
+      <div class="food-grid">
+        <div class="food-card">
+          <div>
+            <img src="images/food_samroiyod1.jpg" alt="ร้านยกซดซีฟู้ด สามร้อยยอด">
+            <h3>1. ร้านยกซดซีฟู้ด</h3>
+            <p><strong>เมนูแนะนำ:</strong> กุ้งซอสมะขาม ปูม้าผัดผงกะหรี่ และแกงคั่วหอยขมใบชะพลู</p>
+          </div>
+          <a class="map-btn" href="https://google.comีฟู้ด+สามร้อยยอด" target="_blank">📍 ดูแผนที่</a>
+        </div>
+        <div class="food-card">
+          <div>
+            <img src="images/food_samroiyod2.jpg" alt="ร้านครัวชมวาฬ สามร้อยยอด">
+            <h3>2. ร้านครัวชมวาฬ</h3>
+            <p><strong>เมนูแนะนำ:</strong> ปลาทูซาเตี๊ยะ หมึกผัดไข่เค็ม และยำชะครามกุ้งสดริมหาด</p>
+          </div>
+          <a class="map-btn" href="https://google.comัวชมวาฬ+สามร้อยยอด" target="_blank">📍 ดูแผนที่</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. อำเภอกุยบุรี -->
+    <section class="card">
+      <span class="district-tag">4. อำเภอกุยบุรี</span>
+      <h2>2 ร้านอาหารแนะนำ อำเภอกุยบุรี</h2>
+      <div class="food-grid">
+        <div class="food-card">
+          <div>
+            <img src="images/food_kuiburi1.jpg" alt="ร้านครัวชมคลื่น กุยบุรี">
+            <h3>1. ร้านครัวชมคลื่น</h3>
+            <p><strong>เมนูแนะนำ:</strong> ยำใบชะครามกุ้งสด แกงส้มปลากะพงยอดมะพร้าว และทะเลผัดฉ่า</p>
+          </div>
+          <a class="map-btn" href="https://google.comัวชมคลื่น+กุยบุรี" target="_blank">📍 ดูแผนที่</a>
+        </div>
+        <div class="food-card">
+          <div>
+            <img src="images/food_kuiburi2.jpg" alt="ร้านก๋วยเตี๋ยวเนื้อนายเบิ้ม กุยบุรี">
+            <h3>2. ร้านก๋วยเตี๋ยวเนื้อนายเบิ้ม</h3>
+            <p><strong>เมนูแนะนำ:</strong> ก๋วยเตี๋ยวเนื้อตุ๋นยาจีน ลูกชิ้นเนื้อทำเอง น้ำซุปเข้มข้นหอมกรุ่น</p>
+          </div>
+          <a class="map-btn" href="https://google.com๋วยเตี๋ยวเนื้อนายเบิ้ม+กุยบุรี" target="_blank">📍 ดูแผนที่</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. อำเภอเมืองประจวบคีรีขันธ์ -->
+    <section class="card">
+      <span class="district-tag">5. อำเภอเมืองประจวบคีรีขันธ์</span>
+      <h2>2 ร้านอาหารแนะนำ อำเภอเมืองประจวบคีรีขันธ์</h2>
+      <div class="food-grid">
+        <div class="food-card">
+          <div>
+            <img src="images/food_mueang1.jpg" alt="ร้านรับลมชมวิว ประจวบฯ">
+            <h3>1. ร้านรับลมชมวิว (อ่าวประจวบ)</h3>
+            <p><strong>เมนูแนะนำ:</strong> ปลาทูต้มมะดัน หมึกแดดเดียว และอาหารทะเลสดริมชายหาดอ่าวประจวบ</p>
+          </div>
+          <a class="map-btn" href="https://google.comับลมชมวิว+ประจวบคีรีขันธ์" target="_blank">📍 ดูแผนที่</a>
+        </div>
+        <div class="food-card">
+          <div>
+            <img src="images/food_mueang2.jpg" alt="ร้านเพลินสมุทร ประจวบฯ">
+            <h3>2. ร้านเพลินสมุทร</h3>
+            <p><strong>เมนูแนะนำ:</strong> กุ้งแช่น้ำปลา หอยนางรมทรงเครื่อง และแกงป่าปลาเห็ดโคน</p>
+          </div>
+          <a class="map-btn" href="https://google.comินสมุทร+ประจวบคีรีขันธ์" target="_blank">📍 ดูแผนที่</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. อำเภอทับสะแก -->
+    <section class="card">
+      <span class="district-tag">6. อำเภอทับสะแก</span>
+      <h2>2 ร้านอาหารแนะนำ อำเภอทับสะแก</h2>
+      <div class="food-grid">
+        <div class="food-card">
+          <div>
+            <img src="images/food_thapsakae1.jpg" alt="ร้านครัวริมทะเล ทับสะแก">
+            <h3>1. ร้านครัวริมทะเล ทับสะแก</h3>
+            <p><strong>เมนูแนะนำ:</strong> กั้งทอดกระเทียม ปูม้านึ่งสดๆ และต้มส้มปลากระบอก</p>
+          </div>
+          <a class="map-btn" href="https://google.comัวริมทะเล+ทับสะแก" target="_blank">📍 ดูแผนที่</a>
+        </div>
+        <div class="food-card">
+          <div>
+            <img src="images/food_thapsakae2.jpg" alt="ร้านบ้านไม้ชายเล ทับสะแก">
+            <h3>2. ร้านบ้านไม้ชายเล</h3>
+            <p><strong>เมนูแนะนำ:</strong> ปลากะพงนึ่งมะนาว ผัดเผ็ดหมูป่า และอาหารพื้นบ้านรสจัดจ้าน</p>
+          </div>
+          <a class="map-btn" href="https://google.com้านไม้ชายเล+ทับสะแก" target="_blank">📍 ดูแผนที่</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. อำเภอบางสะพาน -->
+    <section class="card">
+      <span class="district-tag">7. อำเภอบางสะพาน</span>
+      <h2>2 ร้านอาหารแนะนำ อำเภอบางสะพาน</h2>
+      <div class="food-grid">
+        <div class="food-card">
+          <div>
+            <img src="images/food_bangsaphan1.jpg" alt="ร้านหนูโภชนา บ้านกรูด">
+            <h3>1. ร้านหนูโภชนา (หาดบ้านกรูด)</h3>
+            <p><strong>เมนูแนะนำ:</strong> ปลาสำลีแดดเดียว หมึกผัดน้ำดำ และแกงส้มไข่ปลาริวกิว</p>
+          </div>
+          <a class="map-btn" href="https://google.comูโภชนา+บ้านกรูด+บางสะพาน" target="_blank">📍 ดูแผนที่</a>
+        </div>
+        <div class="food-card">
+          <div>
+            <img src="images/food_bangsaphan2.jpg" alt="ร้านครัวริมหาดบ้านกรูด">
+            <h3>2. ร้านครัวริมหาดบ้านกรูด</h3>
+            <p><strong>เมนูแนะนำ:</strong> กุ้งอบวุ้นเส้น ยำไข่แมงดา และอาหารทะเลเผาสดๆ ริมชายหาด</p>
+          </div>
+    <!-- 8. อำเภอบางสะพานน้อย -->
+    <section class="card">
+      <span class="district-tag">8. อำเภอบางสะพานน้อย</span>
+          <!-- 8. อำเภอบางสะพานน้อย -->
+    <section class="card">
+      <span class="district-tag">8. อำเภอบางสะพานน้อย</span>
+      <h2>2 ร้านอาหารแนะนำ อำเภอบางสะพานน้อย</h2>
+      <div class="food-grid">
+        <div class="food-card">
+          <div>
+            <img src="images/food_bangsaphannoi1.jpg" alt="ร้านครัวลุงญา บางสะพานน้อย">
+            <h3>1. ร้านครัวลุงญา (อ่าวบ่อทองหลาง)</h3>
+            <p><strong>เมนูแนะนำ:</strong> ปลากะพงทอดน้ำปลา หอยตลับผัดน้ำพริกเผา และต้มยำกุ้งน้ำข้น</p>
+          </div>
+          <a class="map-btn" href="https://google.comัวลุงญา+บางสะพานน้อย" target="_blank">📍 ดูแผนที่</a>
+        </div>
+        <div class="food-card">
+          <div>
+            <img src="images/food_bangsaphannoi2.jpg" alt="ร้านอาหารริมอ่าวบางสะพานน้อย">
+            <h3>2. ร้านอาหารริมอ่าวบางสะพานน้อย</h3>
+            <p><strong>เมนูแนะนำ:</strong> ปูม้านึ่ง กุ้งเผา และหมึกย่างน้ำจิ้มซีฟู้ดสูตรเด็ด</p>
+          </div>
+          <a class="map-btn" href="https://google.com้านอาหาร+บางสะพานน้อย" target="_blank">📍 ดูแผนที่</a>
+        </div>
+      </div>
+    </section>
+
+
+    <p><a class="btn" href="index.html">กลับหน้าแรก</a></p>
+  </main>
+
+   <script>
+    window.onload = function() {
+      document.querySelectorAll(".food-card").forEach(card => {
+        const img = card.querySelector("img");
+        const btn = card.querySelector(".map-btn");
+        if (img && btn) {
+          btn.href = "https://www.google." + "com/maps/search/?api=1&query=" + encodeURIComponent(img.alt + " ประจวบคีรีขันธ์");
+        }
+      });
+    };
+  </script>
+</body>
+</html>
+
